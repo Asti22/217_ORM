@@ -18,3 +18,23 @@ db.sequelize.sync()
 .catch((err) => {
     console.log(err);
 })
+
+app.post('/komiks', async (req, res) => {
+    const data = req.body;
+    try {
+        const komik = await db.Komik.create(data);
+        res.send(komik);
+    } catch (error) {
+        res.send(err);
+    }
+});
+
+app.get('/komiks', async (req, res) => {
+    try {
+        const komiks = await db.Komik.findAll();
+        res.send(komik);
+    } catch (error) {
+        res.send(err);
+    }
+});
+            
